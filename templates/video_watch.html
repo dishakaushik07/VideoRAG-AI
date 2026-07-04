@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Watch | VideoRAG AI{% endblock %}
+
+{% block content %}
+<section class="page-shell">
+  <div class="page-heading compact-heading">
+    <p class="eyebrow">Now playing</p>
+    <h1>{{ title }}</h1>
+  </div>
+
+  <div class="watch-layout">
+    <video
+      id="videoPlayer"
+      class="video-player"
+      controls
+      preload="metadata"
+      src="{{ media_url }}"
+      data-start="{{ start }}"
+    ></video>
+    <div class="watch-meta">
+      <span class="metric-label">File</span>
+      <strong>{{ filename }}</strong>
+      {% if start %}
+        <span class="metric-label">Starting at</span>
+        <strong>{{ start }}s</strong>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/video_watch.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Chat | VideoRAG AI{% endblock %}
+
+{% block content %}
+<section class="chat-shell" aria-label="VideoRAG chat">
+  <aside class="chat-sidebar">
+    <div>
+      <p class="eyebrow">Course assistant</p>
+      <h1>VideoRAG AI</h1>
+    </div>
+    <div class="status-panel">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Using indexed video transcripts</span>
+    </div>
+  </aside>
+
+  <section class="chat-panel">
+    <div id="chatArea" class="chat-area" aria-live="polite"></div>
+    <div id="loadingIndicator" class="loading-indicator" hidden>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <form id="chatForm" class="chat-form" autocomplete="off">
+      <label class="sr-only" for="questionInput">Question</label>
+      <textarea
+        id="questionInput"
+        name="question"
+        rows="1"
+        placeholder="Ask about your indexed videos"
+        required
+      ></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Videos | VideoRAG AI{% endblock %}
+
+{% block content %}
+<section class="page-shell">
+  <div class="page-heading">
+    <p class="eyebrow">Video library</p>
+    <h1>Indexed Videos</h1>
+  </div>
+
+  <div class="video-grid">
+    {% for video in videos %}
+      <article class="video-card">
+        <div class="video-thumb">
+          <span>{{ video.number or "AI" }}</span>
+        </div>
+        <div class="video-card-body">
+          <h2>{{ video.title }}</h2>
+          <p>{{ video.filename }}</p>
+          <div class="card-meta">
+            <span>{{ video.duration }}</span>
+            <span>{{ "Indexed" if video.indexed else "Not indexed" }}</span>
+          </div>
+          {% if video.playable %}
+            <a class="secondary-action" href="{{ video.watch_url }}">Watch</a>
+          {% else %}
+            <span class="muted-pill">Transcript only</span>
+          {% endif %}
+        </div>
+      </article>
+    {% else %}
+      <div class="empty-state">No indexed videos were found.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

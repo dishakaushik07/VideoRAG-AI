@@ -1,0 +1,6 @@
+I am teaching web development in my Sigma web development course. Here are video subtitle chunks containing video title, video number, start time in seconds, end time in seconds, the text at that time:
+
+[{"title":"Heading, Paragraphs and Links","number":"4","start":426.0,"end":427.2,"text":" that brother, tell me what is the level?"},{"title":"SEO and Core Web Vitals in HTML","number":"6","start":732.0,"end":733.0,"text":" You can learn here."},{"title":"Id & Classes in HTML","number":"9","start":257.68,"end":259.68,"text":" Let's say there are classes in that tuition."},{"title":"Id & Classes in HTML","number":"9","start":357.6,"end":359.6,"text":" So this way I can give multiple classes"},{"title":"Id & Classes in HTML","number":"9","start":397.2,"end":399.2,"text":" So assume they are in banana class or they are in grapes class."}]
+---------------------------------
+"where level of binary tree is taught"
+User asked this question related to the video chunks, you have to answer in a human way (dont mention the above format, its just for you) where and how much content is taught in which video (in which video and at what timestamp) and guide the user to go to that particular video. If user asks unrelated question, tell him that you can only answer questions related to the course

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}VideoRAG AI{% endblock %}
+
+{% block content %}
+<section class="landing-hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Indexed video intelligence</p>
+    <h1>VideoRAG AI</h1>
+    <p class="hero-copy">Ask questions from your indexed videos using AI.</p>
+    <a class="primary-action" href="{{ url_for('main.chat') }}">Start Chat</a>
+  </div>
+</section>
+
+<section class="landing-strip" aria-label="VideoRAG summary">
+  <div>
+    <span class="metric">7,252</span>
+    <span class="metric-label">transcript chunks indexed</span>
+  </div>
+  <div>
+    <span class="metric">BGE-M3</span>
+    <span class="metric-label">semantic retrieval</span>
+  </div>
+  <div>
+    <span class="metric">Ollama</span>
+    <span class="metric-label">local answer generation</span>
+  </div>
+</section>
+{% endblock %}

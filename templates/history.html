@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}History | VideoRAG AI{% endblock %}
+
+{% block content %}
+<section class="page-shell">
+  <div class="page-heading row-heading">
+    <div>
+      <p class="eyebrow">Current session</p>
+      <h1>Chat History</h1>
+    </div>
+    <button id="clearHistory" class="danger-action" type="button">Clear</button>
+  </div>
+
+  <div id="historyList" class="history-list">
+    {% for item in history %}
+      <article class="history-card">
+        <span class="message-label">Question</span>
+        <p>{{ item.question }}</p>
+        <span class="message-label">Answer</span>
+        <p>{{ item.answer }}</p>
+        {% if item.source %}
+          <dl class="answer-grid">
+            <dt>✅ Video Name</dt>
+            <dd>{{ item.source.video_name }}</dd>
+            <dt>✅ Timestamp</dt>
+            <dd>
+              {% if item.source.watch_url %}
+                <a href="{{ item.source.watch_url }}">{{ item.source.timestamp }}</a>
+              {% else %}
+                {{ item.source.timestamp }}
+              {% endif %}
+            </dd>
+            <dt>✅ Transcript snippet</dt>
+            <dd>{{ item.source.transcript_snippet }}</dd>
+          </dl>
+        {% endif %}
+      </article>
+    {% else %}
+      <div class="empty-state">No chat history yet.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

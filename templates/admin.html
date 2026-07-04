@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Admin | VideoRAG AI{% endblock %}
+
+{% block content %}
+<section class="page-shell">
+  <div class="page-heading">
+    <p class="eyebrow">Admin panel</p>
+    <h1>Upload Video</h1>
+  </div>
+
+  <div class="admin-layout">
+    <form id="uploadForm" class="upload-panel" enctype="multipart/form-data">
+      <label for="videoUpload">Video file</label>
+      <input
+        id="videoUpload"
+        name="video"
+        type="file"
+        accept=".mp4,.mov,.mkv,.webm,.avi,.m4v,video/*"
+        required
+      >
+      <button type="submit">Upload & Index</button>
+    </form>
+
+    <section class="progress-panel" aria-live="polite">
+      <span class="message-label">Upload progress</span>
+      <div id="uploadStatus" class="upload-status">Waiting for a video.</div>
+      <ol id="uploadSteps" class="step-list"></ol>
+    </section>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}
